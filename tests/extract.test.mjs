@@ -212,6 +212,8 @@ test('file input cannot be auto-verified and is marked for comparison with the d
   assert.equal(result.status, 200);
   const gas = result.body.fields.find(field => field.id === 'gas');
   assert.equal(gas.grounded, null);
+  assert.equal(gas.preselect, false, 'doğrulanamayan dosya alanı ön seçili gelmez');
+  assert.ok(result.body.fields.filter(field => field.grounded === null).every(field => field.preselect === false));
   assert.ok(result.body.warnings[0].includes('otomatik doğrulanamaz'));
 });
 
@@ -238,4 +240,5 @@ test('abuse guards: per-IP and global limits, foreign origins are refused', () =
   assert.equal(originAllowed({ host: 'isimercek.vercel.app', origin: 'https://evil.example' }), false);
   assert.equal(originAllowed({ host: 'x', 'x-forwarded-host': 'isimercek.vercel.app', origin: 'https://isimercek.vercel.app' }), true);
   assert.equal(clientIp({ 'x-forwarded-for': '1.2.3.4, 10.0.0.1' }), '1.2.3.4');
+  assert.equal(clientIp({ 'x-forwarded-for': '6.6.6.6', 'x-vercel-forwarded-for': '1.2.3.4' }), '1.2.3.4', 'Vercel başlığı öncelikli');
 });

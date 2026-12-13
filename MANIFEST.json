@@ -1,7 +1,7 @@
 {
   "project": "IsıMercek",
-  "version": "0.7.0",
-  "date": "2026-10-25",
+  "version": "0.8.0",
+  "date": "2026-12-13",
   "files": [
     {
       "path": ".env.example",
@@ -20,13 +20,13 @@
     },
     {
       "path": "KONTROL_NOTU.md",
-      "bytes": 10001,
-      "sha256": "117f5c169d52a9ec1bd7a2341593489144120127608e23d86aa802fb3bb2f3ce"
+      "bytes": 12602,
+      "sha256": "43c59199dc2c77145ffbcc52bd5224f7b43fca90eb715d3915c6fd7e94b09793"
     },
     {
       "path": "README_TR.md",
-      "bytes": 6218,
-      "sha256": "4f6d671d92f2128e96da944497374bcd8bf13a937b797a0fd99722f48494fcc3"
+      "bytes": 8679,
+      "sha256": "ce32b9a657a11f0bcd454ac74b6bc378d2fea69705e49ca580aad03ac44f7f86"
     },
     {
       "path": "api/extract.js",
@@ -39,9 +39,14 @@
       "sha256": "c8654e534fa3b56de4dcded61c5454d153757d5a6f0072b5a3ec12d46533d15f"
     },
     {
+      "path": "docs/Gelistirme_Plani_0.8.md",
+      "bytes": 3498,
+      "sha256": "fc20eeb10a1da4ff0fa430f013f97dc98d39189e1df252bfbef055910c2c86c1"
+    },
+    {
       "path": "docs/Gosterim_Rehberi.md",
-      "bytes": 2510,
-      "sha256": "a94441b7468e6493116345321863a734429a90bb9bd824e5623b49aa58923f50"
+      "bytes": 3278,
+      "sha256": "623a87760f28f0ed311018b050cc8e8f782b51a4ea2532fd372e31f9a7cc6a63"
     },
     {
       "path": "docs/IsiMercek_Final_PDR.pdf",
@@ -55,8 +60,8 @@
     },
     {
       "path": "lib/extract-core.mjs",
-      "bytes": 35261,
-      "sha256": "5a5bcc9ddbb5224c71b7f8a71a67ee555e8bb75155c3828b3372abb1a23010f4"
+      "bytes": 35421,
+      "sha256": "594fb0d5a9df3a50b7200aa57cc99ca19c3e2aa425af492038a23a47da879492"
     },
     {
       "path": "ml/README_TR.md",
@@ -106,12 +111,17 @@
     {
       "path": "package.json",
       "bytes": 379,
-      "sha256": "0fb8649d30a957516fecb2ec7b75d4809750d97a2eef034b9e39449f0b42bc0c"
+      "sha256": "decf160558683912369e0cb7df303cd66b9f7e17614b08faf4c9617b6b52c290"
     },
     {
       "path": "public/app.js",
-      "bytes": 47757,
-      "sha256": "88494cf8df2a1a44baeec3a739f03faebd1b0943cd8249941be6c146316dc9bb"
+      "bytes": 84866,
+      "sha256": "bd52633d8456adb9317dfc22125253c56de98825742ea5777e60d21817b6ca62"
+    },
+    {
+      "path": "public/charts.mjs",
+      "bytes": 18000,
+      "sha256": "5a1e7f1d9de4a11b1881813553274760e9cf6c1e1c2ba4d9233770ae5ce698ae"
     },
     {
       "path": "public/core.mjs",
@@ -125,8 +135,8 @@
     },
     {
       "path": "public/fixtures.mjs",
-      "bytes": 2419,
-      "sha256": "25690f7b704f3930e523c92649e870a7372db2e74c55d4a5d62b08ba4bbd83b4"
+      "bytes": 3263,
+      "sha256": "4215dfab1ca96733129b08cc9e1253ac24e4f3247f18394feaf6f3932bbbce03"
     },
     {
       "path": "public/guidance.mjs",
@@ -135,13 +145,18 @@
     },
     {
       "path": "public/helpers.mjs",
-      "bytes": 7280,
-      "sha256": "26f5c7142dd82702d8a9f9d22cd8d862047e657bae23084a6fdd972e537f8627"
+      "bytes": 12443,
+      "sha256": "713906c3ab8bdb29678b07debde9ba5e1d00999d85ccf2b526b4182d56de41fc"
     },
     {
       "path": "public/index.html",
-      "bytes": 20517,
-      "sha256": "eebb9e359a8ee8120b9aa8c5b1c76b611573c644303690312e209c4ca5408b32"
+      "bytes": 23159,
+      "sha256": "8e74d2395fcd68be1b669120826a75407518d3f8fa25615715d486818ac7cf32"
+    },
+    {
+      "path": "public/measures.mjs",
+      "bytes": 25523,
+      "sha256": "1010aa20c085f5e8422650fd59aa360359379bbdcc8bd25a472edcc7a792cb98"
     },
     {
       "path": "public/model.json",
@@ -149,9 +164,29 @@
       "sha256": "507c14e3999b7c0edbfaf2b3fd093c40317d9393a95fddf697348691b1332b9f"
     },
     {
+      "path": "public/monitoring-ui.mjs",
+      "bytes": 31370,
+      "sha256": "75e9cdc3a315d26d7442fb34404661b69aa2575615071f609889cd0b855589ff"
+    },
+    {
+      "path": "public/monitoring.css",
+      "bytes": 8484,
+      "sha256": "0d3202bd38fa4b602c8dbaede5fd37e49c49c8f72bb307934ace41f1c1f1d473"
+    },
+    {
+      "path": "public/monitoring.mjs",
+      "bytes": 13509,
+      "sha256": "f2ecf26caefbcbd0f0f99e0909dc71b18fce393e3c75e12853714f1c15bd3aa8"
+    },
+    {
       "path": "public/plan.mjs",
-      "bytes": 14264,
-      "sha256": "53be466f3cb81704a5e444c9fe4f4cb1e2113ad2589ebfd045040f8672f33778"
+      "bytes": 15547,
+      "sha256": "51825c51021d1f201c784a408d55d72e19c096c8f2a62f16fae13a58eae1282e"
+    },
+    {
+      "path": "public/portfolio.mjs",
+      "bytes": 6511,
+      "sha256": "70d7053b9dfca60aa7110393309fdeafe581725f2f430114ba14108caa207131"
     },
     {
       "path": "public/ranker.mjs",
@@ -159,9 +194,19 @@
       "sha256": "36a232cf206f549639f3803af802c92d66362e8df748baede506a1cdb90460a2"
     },
     {
+      "path": "public/sensitivity.mjs",
+      "bytes": 6869,
+      "sha256": "6e663a8ab761f910f376b468ea567cd1cadb4d32afe5b6b262a42096c837de6b"
+    },
+    {
+      "path": "public/storage.mjs",
+      "bytes": 4116,
+      "sha256": "80f79b5d58b3a65d2bb00acc34deb2ec8ada7b3a836a2e696199b74f5214a670"
+    },
+    {
       "path": "public/styles.css",
-      "bytes": 36701,
-      "sha256": "460d87ddef0c73576cad24e35a44498198692f304ac4390bdc6e097610f4cdc8"
+      "bytes": 43935,
+      "sha256": "fce185aad0c47fe14de917f611fd97c138516d79b679f7bc675377c8fc0c5f95"
     },
     {
       "path": "server.mjs",
@@ -175,8 +220,8 @@
     },
     {
       "path": "tests/extract.test.mjs",
-      "bytes": 16917,
-      "sha256": "c3543b6c880c98fd854c607773eabe35f901d09872a79a879074b73d9dc4575d"
+      "bytes": 17263,
+      "sha256": "966c4b5e75468c894cf616e7f52d23dbb95a2d39b7537df592bda0c95b080584"
     },
     {
       "path": "tests/guidance.test.mjs",
@@ -189,6 +234,16 @@
       "sha256": "cd60cc57495717e17cc8fdc8738445444cf26fd82f777de4280a4b735108eda1"
     },
     {
+      "path": "tests/measures.test.mjs",
+      "bytes": 16481,
+      "sha256": "b27abad010fdfd7141e26a2aab14cdb089c6cc346c709cb1ac05f4e32ce86ca1"
+    },
+    {
+      "path": "tests/monitoring.test.mjs",
+      "bytes": 14267,
+      "sha256": "3f92ad242eda5fea2ba8c29f7bfe727965e1240a66f6957a2591f8153453f408"
+    },
+    {
       "path": "tests/parity_cases.json",
       "bytes": 5714,
       "sha256": "b00cdc1561682a107c522e6492a726c6588d7248045b8c3875e8606d80444824"
@@ -199,9 +254,19 @@
       "sha256": "bf42d7546805bb478bbd39ff10a101603543a3238385aabd4cea3b40ea5063ff"
     },
     {
+      "path": "tests/portfolio.test.mjs",
+      "bytes": 7944,
+      "sha256": "936fd5613b68b99693c04f47ee951a4b0e6c8850a3740408a68429fbfac6f33a"
+    },
+    {
       "path": "tests/ranker.test.mjs",
       "bytes": 7052,
       "sha256": "8e53f2b98e4cd496fb59235ed6d6909cb10e473145c7d63525baa658f5ae762b"
+    },
+    {
+      "path": "tests/sensitivity.test.mjs",
+      "bytes": 7990,
+      "sha256": "3e5a02c36948cd33d67dfa7c0deba60a8275403b563635807724fd569f2f23f1"
     },
     {
       "path": "tests/server.test.mjs",

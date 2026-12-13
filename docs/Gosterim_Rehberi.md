@@ -1,6 +1,6 @@
 # IsıMercek — gösterim rehberi
 
-25 Ekim 2026, sürüm 0.6.0.
+13 Aralık 2026, sürüm 0.8.0.
 
 ## İki dakikalık canlı demo akışı
 
@@ -12,6 +12,9 @@
 6. **Senaryo:** 302,1 MWh/yıl (%3,3), 554.562 TL/yıl, 9,7 ay geri ödeme, 58,83 tCO₂/yıl. Altındaki **uygulama planı** bu tesise özeldir: 15 ay sınırı için sahada en az 675 kg/saat ek debi ve 60,5 °C dönüş sıcaklığı gerekir, teklif 693.202 TL'yi aşmamalı; tesis ≈ 788 TEP ile yükümlülük dışında, uygun destek TÜBİTAK 1831.
 7. **Rapor:** “Veriler nereden geliyor?” bölümünde hangi alanın Gemini’den geldiği ve kaç alıntının doğrulandığı görünür; sonraki saha adımları listelenir.
 
+8. **Senaryo sekmeleri (isteğe bağlı, +1 dakika):** Buhar kapanları ve hat yalıtımı sekmeleri aynı tesis için temsili ölçümlerle hesaplanmış durumda. Basınçlı hava sekmesinde hesabın durduğunu gösterin: profil “Bilinmiyor” diyor, uygulama sistemi varsaymıyor. “Var” olarak işaretleyip Analizi güncelle. Önlem özeti dört önlemi geri ödemeye göre sıralar; toplamın üst sınır olduğunu söyleyin.
+9. **İzleme:** “Temsili örneği yükle”. Uygulama sonrası tasarruf faturadaki düşüşle değil, aynı üretimde beklenen tüketimle karşılaştırılarak ölçülür; CUSUM çizgisi hedef çizgisinin altında kalıyorsa sahada debi ve kayıplar yeniden ölçülmeli.
+
 ## Gemini’ye ulaşılamazsa
 
 Uygulama çalışmaya devam eder. **Açıklamalı örneği aç** aynı temsili tesisi hazır verilerle üç adımda gösterir. **Ölçümler eksikse?** ve **Buhar sistemi yoksa?** örnekleri hesap sınırlarını gösterir.
@@ -20,4 +23,4 @@ Uygulama çalışmaya devam eder. **Açıklamalı örneği aç** aynı temsili t
 
 “IsıMercek, enerji uzmanının ilk turdaki en uzun işini, yani belgelerden veriyi toplamayı hızlandırır. Gemini okur, kod doğrular ve hesaplar, uzman onaylar. Önlem sıralaması deneyseldir; sayısal etki test edilmiş mühendislik hesabından gelir.”
 
-Söylenmemesi gerekenler: “Gemini tasarrufu hesaplıyor”, “model doğru önlemi seçiyor”, “sonuçlar sahada doğrulandı”. Örnek belge ve tesis temsilidir; Türkiye’de saha pilotu henüz yapılmadı.
+Söylenmemesi gerekenler: “Gemini tasarrufu hesaplıyor”, “model doğru önlemi seçiyor”, “sonuçlar sahada doğrulandı”, “önlem özetindeki toplam kesin tasarruftur”. Örnek belge ve tesis temsilidir; Türkiye’de saha pilotu henüz yapılmadı.

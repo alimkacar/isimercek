@@ -89,11 +89,24 @@ export function condensatePlan(report, { maxPaybackMonths = null } = {}) {
   return { limitMonths: limit, limitSource, payback, decision, thresholds: t, paybackAtHike, waterM3, gasPerTonBefore, gasPerTonAfter, reductionPct, steps };
 }
 
+/** Hesaplanmış önlem sonucunun kısa özeti (report.measures[family].result); sonuç yoksa null. */
+function measureSummary(family, report) {
+  const entry = report?.measures?.[family], r = entry?.result ?? entry;
+  if (!r || r.status !== 'calculated' || !known(r.finalEnergySavingsKWh)) return null;
+  const when = r.period?.kind === 'year' ? 'yılda' : 'dönemde';
+  const detail = family === 'compressed_air' && known(r.details?.leakFraction) ? `; kaçak oranı %${fmt(r.details.leakFraction * 100, 1)}`
+    : family === 'steam_traps' && known(r.details?.kgPerHourPerTrap) ? `; kapan başına etkin ≈ ${fmt(r.details.kgPerHourPerTrap * (known(r.details.openFraction) ? r.details.openFraction : 1), 1)} kg/saat buhar kaybı`
+    : family === 'steam_insulation' && known(r.details?.wattsPerMeter) ? `; çıplak hatta ≈ ${fmt(r.details.wattsPerMeter)} W/m kayıp` : '';
+  return `Hesaplandı (senaryo, ölçülmüş değil): ${when} ${fmt(r.finalEnergySavingsKWh / 1000, 1)} MWh${known(r.netSavingsTl) ? ` ve ${fmt(r.netSavingsTl)} TL` : ''}${detail}${known(r.simplePaybackMonths) ? `; geri ödeme ≈ ${fmt(r.simplePaybackMonths, 1)} ay` : ''}. Ayrıntı Senaryo adımındaki sekmesinde.`;
+}
+
 /** Önlem ailesi için tesisin durumuna göre sonraki adım metni. */
 export function familyGuidance(family, report, plan = null) {
   const p = report?.profile || {}, input = report?.scenarioInput || {}, s = report?.scenario || {};
   const state = p.equipment?.[{ compressed_air: 'compressedAir', steam_traps: 'steam', steam_insulation: 'steam', condensate: 'steam', cooling: 'cooling' }[family]] || 'unknown';
   if (state === 'absent') return 'Sistem bulunmadığı için bu tesisin kapsamı dışında.';
+  const measure = measureSummary(family, report);
+  if (measure) return measure;
   if (family === 'compressed_air') {
     if (state !== 'present') return 'Dolum, paketleme veya valf hatlarında pnömatik ekipman varsa kompresör de vardır; bakım sorumlusuna sorup formda işaretleyin.';
     const hours = p.annualHours, price = input.electricityPriceTlPerKWh;

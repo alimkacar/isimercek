@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IsıMercek · Enerji fırsatlarını görün</title>
   <meta name="description" content="Tesisinizin enerji kullanımını görün, fırsatları inceleyin ve bir geri kazanım senaryosu hesaplayın.">
-  <link rel="stylesheet" href="./styles.css"><script type="module" src="./app.js"></script>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./monitoring.css"><script type="module" src="./app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -19,6 +19,8 @@
       <button class="nav-item" data-view="senaryo"><span class="step-number">2</span><span>Senaryo</span></button>
       <span class="step-line" aria-hidden="true"></span>
       <button class="nav-item" data-view="rapor"><span class="step-number">3</span><span>Rapor</span></button>
+      <span class="step-line" aria-hidden="true"></span>
+      <button class="nav-item" data-view="izleme"><span class="step-number">4</span><span>İzleme</span></button>
     </nav>
     <main id="main" tabindex="-1">
       <div class="page-heading">
@@ -33,6 +35,11 @@
         <span id="data-badge" class="tag amber">DEMO VERİ</span>
       </div>
       <p id="demo-notice" class="demo-notice"><span aria-hidden="true">◌</span> Temsili bir tesisle çalışıyorsunuz. Veriler, fiyatlar ve katsayılar örnektir.</p>
+      <div id="restore-banner" class="restore-banner" role="region" aria-label="Kayıtlı çalışma" hidden></div>
+      <details class="workspace-bar" id="workspace-bar"><summary>Çalışmayı kaydet veya yükle <span aria-hidden="true">＋</span></summary>
+        <div class="workspace-body"><p class="field-help">Veriler yalnız bu tarayıcıda saklanır. Belge metni ve yüklenen dosyalar saklanmaz.</p>
+          <div class="button-row"><button class="button secondary" id="workspace-download" type="button">Çalışma dosyasını indir (.json)</button><label class="button secondary file-button">Çalışma dosyası yükle<input id="workspace-upload" type="file" accept="application/json,.json"></label><button class="button secondary" id="workspace-clear" type="button">Tarayıcıdaki kaydı sil</button></div>
+          <p id="workspace-status" class="field-help" role="status" aria-live="polite"></p></div></details>
       <div id="status" class="status-message" role="status" aria-live="polite">Model yükleniyor…</div>
       <div id="error-box" class="notice error" role="alert" hidden></div>
       <section id="tour" class="tour panel" aria-label="Açıklamalı örnek" hidden></section>
@@ -93,10 +100,13 @@
       </section>
 
       <section id="view-senaryo" class="view" aria-labelledby="scenario-heading" hidden>
+        <div class="measure-tabs" role="tablist" aria-label="Önlem seçimi" id="measure-tabs"><button type="button" class="measure-tab" role="tab" id="tab-condensate" data-measure="condensate" aria-selected="true" aria-controls="panel-condensate" tabindex="0">Kondens geri kazanımı</button></div>
+        <div role="tabpanel" id="panel-condensate" class="measure-panel" aria-labelledby="tab-condensate">
         <section id="scenario-guidance" class="preparation panel" aria-label="Senaryo için sonraki adımlar"></section>
         <div class="scenario-results" id="scenario-results"><div class="section-heading"><div><h2 id="scenario-heading">Kondens geri kazanımı</h2><p class="muted">Kondens, buharın soğuyup yeniden suya dönüşmüş hâlidir. Bu sıcak su geri dönerse kazan daha az yakıt kullanabilir.</p></div><span class="tag green" id="scenario-badge">Hesaplanan potansiyel</span></div><div id="scenario-status"></div><div id="scenario-metrics" class="metric-grid"></div>
           <section class="panel comparison-panel"><div class="panel-heading"><h3>Önce → Sonra</h3><p>Üretim miktarı sabit</p></div><div id="comparison"></div></section>
           <section id="action-plan" class="panel plan-panel" aria-label="Uygulama planı" hidden></section>
+          <section id="condensate-sensitivity" class="panel sensitivity-panel" aria-label="Kondens duyarlılığı" aria-live="polite" hidden></section>
         </div>
         <details id="scenario-editor" class="scenario-editor panel"><summary><div><h3>Senaryoyu düzenle</h3><p>Debi, sıcaklık ve maliyet varsayımları</p></div><span class="edit-hint">Girdileri aç <span aria-hidden="true">＋</span></span></summary>
           <form id="scenario-form" novalidate>
@@ -109,10 +119,17 @@
           </form>
         </details>
         <details class="formula-panel"><summary>Hesabın dayanağı ve sınırları <span aria-hidden="true">＋</span></summary><p>Geri kazanılan ısı = debi × 4,186 × sıcaklık farkı × çalışma süresi / 3.600. Yakıt tasarrufu bu ısının kazan verimine bölünmesiyle bulunur.</p><p>Net enerji için ek elektrik düşülür. Net maliyet etkisi, gaz tasarrufundan ek elektrik ve işletme giderlerinin çıkarılmasıdır. Hesap proses ısı talebindeki azalma olarak yorumlanamaz. Sonuçlar ölçülmüş tasarruf değildir.</p><p>Bu fizik hesabı, deneysel modelin sıralamasından bağımsız çalışır.</p></details>
+        </div>
+        <div id="measure-panels"></div>
+        <section id="portfolio-panel" class="panel portfolio-panel" aria-labelledby="portfolio-heading">
+          <div class="panel-heading"><div><h2 id="portfolio-heading">Önlem özeti</h2><p>Hesaplanan önlemler geri ödemeye göre sıralanır. Toplam bir üst sınırdır; önlemler birbirini etkiler.</p></div><div class="button-row"><span class="tag green">Senaryo, ölçülmüş değil</span><button class="button secondary" id="portfolio-csv" type="button" disabled>Önlem özeti (CSV)</button></div></div>
+          <div id="portfolio-body" aria-live="polite"></div>
+        </section>
         <div class="view-action"><span>Varsayımları ve sonucu birlikte paylaşın.</span><button class="button secondary" data-view="rapor">Rapora geç <span aria-hidden="true">→</span></button></div>
       </section>
 
-      <section id="view-rapor" class="view" aria-labelledby="report-heading" hidden><div class="report-toolbar"><div><h2 id="report-heading">Ön inceleme raporunuz.</h2><p class="muted">Ne biliyoruz, ne hesapladık, sırada ne var?</p></div><div class="button-row"><button class="button secondary" id="download-json" type="button" disabled>Veri dosyası (JSON)</button><button class="button secondary" id="download-text" type="button" disabled>Metin indir</button><button class="button primary" id="print-report" type="button" disabled>PDF / Yazdır</button></div></div><article id="report-content" class="report-paper"><p>Rapor hazırlanıyor…</p></article></section>
+      <section id="view-rapor" class="view" aria-labelledby="report-heading" hidden><div class="report-toolbar"><div><h2 id="report-heading">Ön inceleme raporunuz.</h2><p class="muted">Ne biliyoruz, ne hesapladık, sırada ne var?</p></div><div class="button-row"><button class="button secondary" id="download-json" type="button" disabled>Veri dosyası (JSON)</button><button class="button secondary" id="download-text" type="button" disabled>Metin indir</button><button class="button secondary" id="download-csv" type="button" disabled>Önlem özeti (CSV)</button><button class="button primary" id="print-report" type="button" disabled>PDF / Yazdır</button></div></div><article id="report-content" class="report-paper"><p>Rapor hazırlanıyor…</p></article></section>
+      <section id="view-izleme" class="view" aria-label="Uygulama sonrası izleme" hidden><div id="monitoring-root" class="monitoring"></div></section>
       <footer class="main-footer"><span>IsıMercek · Enerjiyi daha iyi kullanmak için.</span><span>Araştırma prototipi <span class="footer-dot">·</span> SDG 7.3</span></footer>
     </main>
   </div>

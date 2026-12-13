@@ -10,7 +10,11 @@ IsıMercek, Manisa ve Ege'deki gıda-içecek KOBİ'lerinde enerji ön incelemesi
 4. **Deneysel sıralama:** ABD ITAC etütlerinden (751 eğitim / 151 doğrulama / 179 test) eğitilmiş küçük lojistik regresyon, beş önlem ailesine inceleme sırası verir. Model, basit alt sektör sıklığı karşılaştırmasını geçemediği için deneysel gösterilir (nDCG@3 0,8191 / 0,8431).
 5. **Mühendislik hesabı:** Kondens geri kazanımı; enerji, TL, geri ödeme ve CO₂ sonuçları modelden bağımsız, test edilmiş fonksiyonlarla hesaplanır.
 6. **Tesise özel uygulama planı:** Yıllık TEP'e göre yükümlülük ve destek durumu (1.000 TEP eşiği, VAP, TÜBİTAK 1831). Kondens önlemi için aynı hesaptan çözülen karar eşikleri: ölçülmesi gereken en az ek debi, dönüş sıcaklığı alt sınırı, teklif tavanı, gaz fiyatı tabanı. Finansman yolu işletmenin beyan ettiği geri ödeme sınırına göre seçilir; 12 aylık izleme hedefi Sm³/ton ve su sayacıyla verilir. Önlem ailelerinin sonraki adımları tesisin çalışma süresi, fiyatı ve eşikleriyle yazılır.
-7. **Rapor:** Girdiler, varsayımlar, veri kaynağı (hangi alan Gemini'den geldi, hangisi doğrulandı) ve sonraki saha adımları tek raporda; JSON/metin indirilebilir.
+7. **Diğer önlem hesapları (0.8):** Basınçlı hava kaçağı (DOE yükte/boşta süre yöntemi, boşta güç düşülür), buhar kapanı kaybı (Napier denklemi, IAPWS doymuş buhar entalpisi, kısmi açıklık oranı) ve çıplak buhar hattı yalıtımı (doğal taşınım + ışınım). Kondensle aynı kurallar geçerlidir: sistem varlığı profilde doğrulanmadan hesap yapılmaz, eksik girdi sıfır sayılmaz, tasarruf tesis tüketimini aşarsa hesap durur. Soğutma bilinçli olarak yalnız rehber metinde kalır.
+8. **Duyarlılık:** Her hesaplanan önlem için girdiler tek tek ±%20 oynatılır; net TL ve geri ödemeyi en çok etkileyen girdi vurgulanır. Kondenste yatırım ve gaz fiyatının hangi değişimde geri ödeme sınırını aştığı da çözülür.
+9. **Önlem özeti:** Hesaplanan önlemler geri ödemeye göre sıralanır; toplam enerji, gaz, elektrik, TL, yatırım, CO₂ ve birleşik geri ödeme verilir. Önlemler birbirini etkilediği için toplam açıkça "üst sınır" olarak etiketlenir. CSV (Excel tr-TR) indirilebilir.
+10. **İzleme (M&V):** Önlem öncesi 12 ayın tüketimi üretimle ilişkilendirilir (taban yük, ton başı tüketim, R², CV(RMSE)); sonraki aylarda aynı üretimde beklenen tüketimle karşılaştırılır, kümülatif tasarruf (CUSUM) senaryodaki aylık hedefle çizilir. Planın "üç ay üst üste hedefin yarısının altında" kuralı uyarı olarak çalışır.
+11. **Rapor ve kayıt:** Girdiler, varsayımlar, veri kaynağı (hangi alan Gemini'den geldi, hangisi doğrulandı), tüm önlemler, özet, izleme ve sonraki saha adımları tek raporda; JSON/metin/CSV indirilebilir. Çalışma tarayıcıda otomatik kaydedilir (yalnız bu tarayıcıda; geri yükleme sorulur) ve çalışma dosyası olarak indirilip başka bilgisayarda yüklenebilir.
 
 Gemini hesap, sıralama veya karar üretmez. Bu ayrım bilinçlidir: dil modelleri enerji yatırımı kararlarında tutarsızdır (Shu ve Zhao, 2025); değeri, uzman emeğinin en çok gittiği veri toplama işini otomatikleştirmektir.
 
@@ -19,7 +23,10 @@ Gemini hesap, sıralama veya karar üretmez. Bu ayrım bilinçlidir: dil modelle
 1. Ana sayfada **Belgeden doldurmayı dene** düğmesine basın. Temsili bir 2023 enerji dosyası yüklenir.
 2. **Gemini ile alanları çıkar** düğmesine basın. Önerilen alanlar kaynak alıntıları ve “Metinde bulundu” kontrolüyle listelenir.
 3. Onay satırlarını (yıllık dönem, debi koşulu, geri kullanım, NAICS) okuyup işaretleyin, isterseniz CO₂ kutusunu seçin ve **Seçilen alanları forma aktar** deyin.
-4. Analiz, Senaryo ve Rapor adımlarında sonuçları görün. Temsili dosyayla beklenen sonuç: 9.165,9 MWh/yıl, 996,3 kWh/ton, ≈ 788 TEP; kondens senaryosunda 302,1 MWh/yıl (%3,3), 554.562 TL/yıl, 9,7 ay geri ödeme, 58,83 tCO₂/yıl. Uygulama planı: ek debi ≥ 675 kg/saat, dönüş ≥ 60,5 °C, teklif ≤ 693.202 TL, ≈ 4.000 m³/yıl su.
+4. Analiz, Senaryo, Rapor ve İzleme adımlarında sonuçları görün. Temsili dosyayla beklenen sonuç: 9.165,9 MWh/yıl, 996,3 kWh/ton, ≈ 788 TEP; kondens senaryosunda 302,1 MWh/yıl (%3,3), 554.562 TL/yıl, 9,7 ay geri ödeme, 58,83 tCO₂/yıl. Uygulama planı: ek debi ≥ 675 kg/saat, dönüş ≥ 60,5 °C, teklif ≤ 693.202 TL, ≈ 4.000 m³/yıl su.
+
+5. **Senaryo** adımında diğer sekmeler (temsili değerlerle): buhar kapanları 12.322 Sm³/yıl, 227.955 TL, 3,2 ay; hat yalıtımı ≈ 460 W/m kayıp, 7.676 Sm³/yıl, 142.002 TL, 5,9 ay. Basınçlı hava profilde “Bilinmiyor” olduğu için hesaplanmaz; “Tesis profilinde 'Var' olarak işaretle” sonrası 72 MWh/yıl, 302.400 TL, 1,6 ay. Önlem özeti: 1.226.918 TL/yıl, 131,7 tCO₂, birleşik geri ödeme 6,1 ay (üst sınır).
+6. **İzleme** adımında **Temsili örneği yükle:** taban model 21.101 Sm³/ay + 61,06 Sm³/ton (R² 0,998); 2024'ün ilk altı ayında tahmini 13.932 Sm³ tasarruf, gaz önlemlerinin aylık hedefinin %53'ü.
 
 Gemini'ye ulaşılamazsa (kota, anahtar) uygulamanın geri kalanı çalışır: **Açıklamalı örneği aç** aynı temsili tesisi hazır verilerle gösterir.
 
@@ -42,7 +49,7 @@ Node.js 20 veya üzeri gerekir. `npm start` → <http://127.0.0.1:4310>. Belgede
 
 ## Kontroller
 
-`npm test`: 59 otomatik test (hesap motoru, model eşitliği, giriş kontrolleri, çıkarım doğrulaması, model/şema yedekleri, sunucu rotaları). Örnek belgeden onaylanan alanların, doğrulanmış Turgutlu sonucunu (302.074,07 kWh; 554.561,67 TL; 9,74 ay) değiştirilmemiş motordan yeniden ürettiği test edilir. Ayrıntı: `KONTROL_NOTU.md`.
+`npm test`: otomatik testler hesap motoru, yeni önlem formülleri (elle hesaplanmış değerlerle), duyarlılık, önlem özeti, izleme regresyonu, model eşitliği, çıkarım doğrulaması ve sunucu rotalarını kapsar. Arayüz için ayrı test yazılmadı; tarayıcıda uçtan uca denendi. Örnek belgeden onaylanan alanların, doğrulanmış Turgutlu sonucunu (302.074,07 kWh; 554.561,67 TL; 9,74 ay) değiştirilmemiş motordan yeniden ürettiği test edilir. Ayrıntı: `KONTROL_NOTU.md`.
 
 Model ve veri: `ml/model_card.md`, `ml/evaluation.json`, `ml/data/provenance.json`; eğitim `python3 ml/train.py` (Python + NumPy) ile yeniden üretilebilir.
 

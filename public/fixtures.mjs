@@ -25,6 +25,16 @@ export const turgutlu = {
     electricityPriceTlPerKWh: 4.2, investmentTl: 450000
   }
 };
+// Temsili önlem girdileri (Turgutlu örneği); gerçek ölçüm değildir. Dönem ve sistem varlığı tesis profilinden gelir.
+export const turgutluMeasures = {
+  compressed_air: { compressorKw: 55, unloadedPowerKw: 15, loadSeconds: 240, unloadSeconds: 360,
+    pressurizedHours: 6000, targetLeakFraction: 0.1, electricityPriceTlPerKWh: 4.2, repairCostTl: 40000 },
+  steam_traps: { failedOpenCount: 4, orificeMm: 3, pressureBarGauge: 7, openFraction: 0.5,
+    operatingHours: 4000, makeupTemperatureC: 20, boilerEfficiencyLhv: 0.9, gasPriceTlPerSm3: 18.5, repairCostTl: 60000 },
+  steam_insulation: { bareLengthM: 40, outerDiameterMm: 60.3, surfaceTemperatureC: 150, ambientTemperatureC: 20,
+    emissivity: 0.9, operatingHours: 4000, insulationEfficiency: 0.9, boilerEfficiencyLhv: 0.9,
+    gasPriceTlPerSm3: 18.5, investmentTl: 70000 }
+};
 export const menemen = {
   name: "Menemen temsili soğuk oda tesisi",
   notice: demoNotice,

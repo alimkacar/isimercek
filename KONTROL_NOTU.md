@@ -1,5 +1,15 @@
 # Kabul kontrolü
 
+## 13 Aralık 2026 — önlem hesapları, duyarlılık, önlem özeti, izleme, kayıt (sürüm 0.8.0)
+
+`npm test` → **136 test, 136 başarılı**. Yeni testler yalnız hesap çekirdeğini kapsar (önlem formülleri elle hesaplanmış değerlerle, duyarlılık, önlem özeti, izleme regresyonu); arayüz için test yazılmadı.
+
+Formüller bağımsız olarak ikinci bir model ailesiyle (Gemini 4 Neon) denetlendi ve şu düzeltmeler yapıldı: basınçlı havada boşta güç düşülüyor (aksi halde tasarruf %20–35 abartılı); Napier'deki 24,24 sabiti boşaltım katsayısını (≈0,6) içerdiği için kullanıcı girdisi "kısmi açıklık oranı" oldu, kayıp buhar taze su sıcaklığıyla hesaplanıyor ve kritik akış için en az 2 bar mutlak basınç isteniyor; izlemede temel dönemde anlamsız olan NMBE kaldırıldı, R² ≥ 0,75 "pratik eşik" olarak etiketlendi, negatif taban yükte pay verilmiyor. Kod incelemesindeki 8 bulgu da düzeltildi (aylık dönemde birleşik geri ödeme verilmez; hiç önlem yokken toplam 0 değil "yok"; duyarlılıkta oranlar fiziksel sınıra kıstırılır; buharsız tesiste "uygun değil" durumu korunur; kısmi çalışma dosyası önceki tesisin değerlerini taşımaz; kayıtlı izleme verisi doğrulanır; kapan başına etkin kayıp yazılır).
+
+Turgutlu temsili değerleriyle elle doğrulanan sonuçlar: basınçlı hava (55 kW, boşta 15 kW, 240/360 sn, 6.000 saat, hedef %10) 72.000 kWh, 302.400 TL, 1,6 ay, 34,13 tCO₂; buhar kapanı (4 kapan, 3 mm, 7 barg, açıklık 0,5, 4.000 saat) kapan başına 17,83 kg/saat tam açık kayıp, 142.611 kg buhar, 12.322 Sm³, 227.955 TL, 3,2 ay; yalıtım (40 m, 60,3 mm, 150/20 °C, ε 0,9) 460,1 W/m, 7.676 Sm³, 142.002 TL, 5,9 ay. Önlem özeti 1.226.918 TL/yıl, 620.000 TL yatırım, birleşik 6,1 ay, 131,69 tCO₂ (üst sınır). Kondens sonucu değişmedi (554.561,67 TL; 9,74 ay). İzleme örneği: 21.101 Sm³/ay + 61,06 Sm³/ton, R² 0,998, CV(RMSE) %1,7; 2024 ilk 6 ay tahmini tasarruf 13.932 Sm³.
+
+Tarayıcı kontrolü (başsız Chrome, yerel sunucu): örnek tesis → dört önlem sekmesi (basınçlı hava kapısı ve "Var" işaretleme), duyarlılık tabloları, önlem özeti, İzleme grafikleri ve tablosu, rapor; dışa aktarma düğmeleri yalnız güncel sonuçta açık; yenileme sonrası geri yükleme sorusu ve geri yükleme; Menemen'de buhar önlemleri "uygun değil"; bozuk/kısmi kayıt dosyası güvenli biçimde yükleniyor. 390 piksel genişlikte dört adımda yatay taşma yok. Konsol hatası yok. PDF yazdırma ve gerçek Gemini çağrısı bu turda denenmedi.
+
 ## 25 Ekim 2026 — tesise özel uygulama planı (sürüm 0.7.0)
 
 `npm test` → **59 test, 59 başarılı**. Yeni 7 test: Turgutlu ≈ 788,5 TEP ve 1.000 TEP altı durumu; karar eşikleri (674,7 kg/saat; 72,9 kg/saat; 60,5 °C; 693.202 TL; 12,48 TL/Sm³; %18,61 gaz zammında 8,1 ay); eşik değerleri motora geri konduğunda geri ödemenin tam 15,0 ay çıkması; işletmenin 18 ay beyanıyla eşiklerin değişmesi (574,4 kg/saat; 831.842 TL); 6 ay sınırında destek, 2,5 milyon TL yatırımda erteleme kararı; önlem ailelerine tesisin sayılarıyla yazılan sonraki adımlar; metin raporunda plan; belgedeki geri ödeme beyanının ay/yıl dönüşümüyle okunması.

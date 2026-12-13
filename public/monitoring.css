@@ -1,0 +1,433 @@
+/* IsıMercek "Uygulama sonrası izleme" ekranı stilleri — tüm kurallar .monitoring altında kapsamlıdır. */
+
+.monitoring {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: var(--ink);
+}
+
+.monitoring .monitoring-header {
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.monitoring .monitoring-header p.muted {
+  max-width: 760px;
+  margin: 7px 0 0;
+}
+
+.monitoring .monitoring-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.monitoring .monitoring-sample-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+}
+
+.monitoring .monitoring-input-panel,
+.monitoring .monitoring-model-panel,
+.monitoring .monitoring-summary-panel,
+.monitoring .monitoring-chart-panel,
+.monitoring .monitoring-table-panel {
+  margin: 0;
+}
+
+.monitoring .monitoring-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.monitoring .monitoring-carrier-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.monitoring .monitoring-carrier-option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.monitoring .monitoring-carrier-option input {
+  margin: 0;
+  accent-color: var(--coral);
+}
+
+.monitoring .monitoring-carrier-option:hover {
+  color: var(--ink);
+}
+
+.monitoring .monitoring-carrier-option.active {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(41, 43, 41, 0.07);
+}
+
+.monitoring .monitoring-carrier-option:focus-within {
+  outline: 2px solid var(--coral);
+  outline-offset: 1px;
+}
+
+.monitoring .monitoring-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.monitoring .monitoring-field-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.monitoring .monitoring-unit-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.monitoring .monitoring-textarea {
+  width: 100%;
+  min-height: 230px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.monitoring .monitoring-textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+
+.monitoring .monitoring-textarea:focus {
+  background: var(--white);
+  outline: 2px solid var(--coral);
+  outline-offset: 1px;
+}
+
+.monitoring .monitoring-results {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.monitoring .monitoring-errors,
+.monitoring .monitoring-warnings,
+.monitoring .monitoring-blocked,
+.monitoring .monitoring-target-note,
+.monitoring .monitoring-track-blocked,
+.monitoring .monitoring-alert {
+  margin-bottom: 18px;
+}
+
+.monitoring .monitoring-errors {
+  margin-bottom: 0;
+}
+
+.monitoring .monitoring-alert {
+  background: var(--soft-coral);
+  border-color: var(--coral);
+  color: var(--coral-dark);
+}
+
+.monitoring .monitoring-alert strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.monitoring .monitoring-formula {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 0 0 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitoring .monitoring-target-active {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--green);
+  background: var(--soft-green);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 0 0 18px;
+}
+
+.monitoring .monitoring-model-grid,
+.monitoring .monitoring-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.monitoring .monitoring-stat {
+  min-height: 134px;
+  padding: 20px 22px;
+}
+
+.monitoring .monitoring-stat .metric-label {
+  margin-bottom: 12px;
+}
+
+.monitoring .monitoring-stat .metric-value {
+  font-size: 29px;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitoring .monitoring-stat .metric-unit {
+  font-size: 14px;
+  margin-left: 6px;
+}
+
+.monitoring .monitoring-stat .metric-footnote {
+  margin-top: 10px;
+  line-height: 1.45;
+}
+
+.monitoring .monitoring-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.monitoring .monitoring-chart-box {
+  width: 100%;
+  overflow: hidden;
+}
+
+.monitoring svg,
+.monitoring .chart-svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitoring .chart-grid {
+  stroke: var(--line);
+}
+
+.monitoring .chart-zero-line {
+  stroke: var(--muted);
+}
+
+.monitoring .chart-axis,
+.monitoring .chart-tick {
+  stroke: var(--line);
+}
+
+.monitoring .chart-tick-label,
+.monitoring .chart-axis-label,
+.monitoring .chart-empty-text {
+  fill: var(--muted);
+}
+
+.monitoring .chart-legend-label {
+  fill: var(--ink);
+}
+
+.monitoring .chart-point-baseline {
+  fill: var(--green);
+  stroke: var(--white);
+}
+
+.monitoring .chart-point-highlight {
+  fill: var(--coral);
+  stroke: var(--white);
+}
+
+.monitoring .chart-regression-line {
+  stroke: var(--green);
+}
+
+.monitoring .monitoring-chart-note,
+.monitoring .monitoring-table-footnote {
+  margin-top: 12px;
+}
+
+.monitoring .monitoring-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.monitoring .monitoring-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.monitoring .monitoring-table th {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+  background: var(--canvas);
+  text-align: right;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.monitoring .monitoring-table th:first-child {
+  text-align: left;
+}
+
+.monitoring .monitoring-table td {
+  padding: 13px 14px;
+  text-align: right;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.monitoring .monitoring-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.monitoring .monitoring-table td.col-month {
+  text-align: left;
+}
+
+.monitoring .monitoring-table td.col-month .tag {
+  margin-left: 8px;
+}
+
+.monitoring .monitoring-table td.is-positive {
+  color: var(--green);
+  font-weight: 550;
+}
+
+.monitoring .monitoring-table td.is-negative {
+  color: var(--coral-dark);
+  font-weight: 550;
+}
+
+.monitoring .monitoring-table tr.is-skipped td {
+  color: var(--muted);
+  background: var(--canvas);
+}
+
+.monitoring .monitoring-table tr.has-warning td {
+  background: var(--soft-coral);
+  border-bottom-color: var(--line);
+}
+
+.monitoring .monitoring-table tr.monitoring-row-note td {
+  text-align: left;
+  white-space: normal;
+  font-size: 12.5px;
+  line-height: 1.55;
+  padding: 8px 14px 12px;
+}
+
+.monitoring .monitoring-table tr.is-skipped-note td {
+  background: var(--canvas);
+  color: var(--muted);
+}
+
+.monitoring .monitoring-table tr.is-warning-note td {
+  background: var(--soft-coral);
+  color: var(--coral-dark);
+}
+
+@media (max-width: 960px) {
+  .monitoring .monitoring-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring .monitoring-model-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .monitoring .monitoring-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .monitoring .monitoring-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .monitoring .monitoring-carrier-group {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .monitoring .monitoring-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .monitoring .monitoring-actions .button {
+    width: 100%;
+  }
+
+  .monitoring .monitoring-inputs,
+  .monitoring .monitoring-model-grid,
+  .monitoring .monitoring-summary-grid,
+  .monitoring .monitoring-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring .monitoring-stat {
+    min-height: auto;
+    padding: 18px 19px;
+  }
+
+  .monitoring .monitoring-stat .metric-value {
+    font-size: 25px;
+  }
+}

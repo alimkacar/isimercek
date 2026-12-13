@@ -1,4 +1,5 @@
 import { preparationSteps } from './guidance.mjs';
+import { MEASURES } from './measures.mjs';
 
 /** Turkish form parsing. Blank stays unknown; malformed numbers never become zero. */
 export function parseNumber(value, label = 'Değer') {
@@ -29,6 +30,69 @@ const fieldNames = {
   electricityKWh: 'Elektrik (kWh)', gasSm3: 'Doğal gaz (Sm³)', productionTon: 'Üretim (ton)',
   gasLhvKWhPerSm3: 'Gaz alt ısıl değeri (kWh/Sm³)', annualHours: 'Dönem çalışma saati', employees: 'Çalışan sayısı',
 };
+
+const known = value => typeof value === 'number' && Number.isFinite(value);
+const units = { 'oran (0-1)': '', '0–1': '' };
+const inputValue = (field, value) => known(value) ? `${format(value, 4)}${units[field.unit] ?? ` ${field.unit}`}` : 'Bilinmiyor (boş bırakıldı)';
+
+/** Önlem bölümleri: girdiler, sonuçlar, formül/kapsam ve duyarlılığın en etkili girdisi. */
+function measureLines(report) {
+  const lines = [];
+  for (const measure of MEASURES) {
+    const entry = report.measures?.[measure.id];
+    if (!entry || entry.touched === false) continue;
+    const r = entry.result || {};
+    lines.push('', `${measure.title.toLocaleUpperCase('tr-TR')} — SENARYO, ÖLÇÜLMÜŞ DEĞİL`);
+    if (report.demo) lines.push('Temsili girdiler: gerçek ölçüm değildir.');
+    if (r.status !== 'calculated') {
+      lines.push(r.status === 'ineligible' ? 'Bu koşulda uygun değil.' : 'Hesaplanmadı.');
+      for (const reason of r.reasons || []) lines.push(`- ${reason.message}`);
+      continue;
+    }
+    lines.push('Girdiler:');
+    for (const field of measure.fields) lines.push(`- ${field.label}: ${inputValue(field, entry.input?.[field.key])}`);
+    lines.push(`Nihai enerji tasarrufu (kWh): ${format(r.finalEnergySavingsKWh)}`);
+    if (r.energyCarrier === 'electricity') lines.push(`Elektrik tasarrufu (kWh): ${format(r.electricitySavingsKWh)}`);
+    else lines.push(`Doğal gaz tasarrufu (Sm³): ${format(r.gasSavingsSm3)}`);
+    lines.push(`Net tasarruf (TL): ${format(r.netSavingsTl)}`, `Yatırım/onarım (TL): ${format(r.investmentTl)}`,
+      `Basit geri ödeme (ay): ${known(r.simplePaybackMonths) ? format(r.simplePaybackMonths) : r.paybackUnavailableReason || 'Hesaplanmadı'}`,
+      `Emisyon azalması (tCO2): ${format(r.emissionsReductionTco2)}`,
+      `Aynı enerji türündeki dönem tüketimine oranı (%): ${format(r.percentOfBaseline)}`);
+    for (const [key, value] of Object.entries(r.details || {})) if (known(value)) lines.push(`Ayrıntı ${key}: ${format(value, 4)}`);
+    lines.push(`Hesap: ${r.model?.formula || ''}`, `Kapsam: ${r.model?.scope || ''}`, `Kaynak: ${r.model?.source || ''}`);
+    lines.push(...sensitivityLines(entry.sensitivity));
+  }
+  return lines;
+}
+
+function sensitivityLines(sensitivity) {
+  if (!sensitivity) return [];
+  if (sensitivity.status !== 'calculated') return ['Duyarlılık hesaplanamadı.'];
+  const top = sensitivity.rows?.find(row => row.key === sensitivity.mostInfluential);
+  const lines = [`Duyarlılık (±%${sensitivity.deltaPct}, her seferinde tek girdi; senaryo, ölçülmüş değil):`];
+  if (top) for (const row of sensitivity.rows.filter(item => known(item.swingTl) && item.swingTl >= top.swingTl * (1 - 1e-9) && top.swingTl > 0))
+    lines.push(`- En etkili girdi: ${row.label}; net tasarruf ${format(row.low.netSavingsTl, 0)} – ${format(row.high.netSavingsTl, 0)} TL`);
+  return lines;
+}
+
+/** Önlem özeti bölümü: satırlar, toplamlar (üst sınır), uyarılar, hesaplanamayanlar. */
+function portfolioLines(portfolio) {
+  const lines = ['', 'ÖNLEM ÖZETİ — SENARYO, ÖLÇÜLMÜŞ DEĞİL'];
+  for (const row of portfolio.rows || []) lines.push(`- ${row.title}: enerji ${format(row.finalEnergyKWh, 0)} kWh · elektrik ${format(row.electricityKWh, 0)} kWh · gaz ${format(row.gasSm3, 0)} Sm³ · net ${format(row.netSavingsTl, 0)} TL · yatırım ${format(row.investmentTl, 0)} TL · geri ödeme ${format(row.paybackMonths, 1)} ay · ${format(row.tco2, 2)} tCO2`);
+  const t = portfolio.totals || {};
+  if (!(portfolio.rows || []).length) {
+    lines.push('Hesaplanan önlem yok; toplam verilmedi.');
+    for (const item of portfolio.skipped || []) lines.push(`Hesaplanmadı — ${item.title}: ${item.reason}`);
+    return lines;
+  }
+  lines.push(`Toplam (üst sınır): enerji ${format(t.finalEnergyKWh, 0)} kWh · elektrik ${format(t.electricityKWh, 0)} kWh · gaz ${format(t.gasSm3, 0)} Sm³ · net ${format(t.netSavingsTl, 0)} TL · yatırım ${format(t.investmentTl, 0)} TL · tCO2 ${format(t.tco2, 2)}`,
+    `Birleşik basit geri ödeme (ay): ${known(t.paybackMonths) ? format(t.paybackMonths, 1) : 'Hesaplanamadı (yıllık dönem, yatırım ve pozitif net tasarruf gerekir)'}`);
+  const share = portfolio.shareOfBaseline;
+  if (share) lines.push(`Dönem tüketimine oranı: gaz %${format(share.gasPct, 1)} · elektrik %${format(share.electricityPct, 1)} · toplam nihai enerji %${format(share.finalEnergyPct, 1)} · emisyon %${format(share.tco2Pct, 1)}`);
+  for (const warning of portfolio.warnings || []) lines.push(`Uyarı: ${warning.message}`);
+  for (const item of portfolio.skipped || []) lines.push(`Hesaplanmadı — ${item.title}: ${item.reason}`);
+  return lines;
+}
 
 export function buildReportText(report) {
   const p = report.profile || {};
@@ -71,6 +135,13 @@ export function buildReportText(report) {
       'Senaryo girdileri: ' + JSON.stringify(s.model?.inputs || {}, null, 2));
     if (s.paybackUnavailableReason) lines.push(s.paybackUnavailableReason);
   } else for (const entry of s.reasons || [{ message: 'Senaryo hesaplanmadı.' }]) lines.push(entry.message);
+  if (s.status === 'calculated') {
+    lines.push(...sensitivityLines(report.condensateSensitivity));
+    for (const item of report.condensateBreakEven || []) lines.push(`- ${item}`);
+  }
+  lines.push(...measureLines(report));
+  if (report.portfolio) lines.push(...portfolioLines(report.portfolio));
+  if (Array.isArray(report.monitoringLines) && report.monitoringLines.length) lines.push('', 'İZLEME', ...report.monitoringLines);
   if (report.energyStatus) lines.push('', 'YÜKÜMLÜLÜK VE DESTEK DURUMU', report.energyStatus.title, ...report.energyStatus.points.map(point => `- ${point}`));
   lines.push('', 'SONRAKİ ADIMLAR');
   const steps = preparationSteps(report);
