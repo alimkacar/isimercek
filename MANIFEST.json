@@ -24,9 +24,9 @@
       "sha256": "43c59199dc2c77145ffbcc52bd5224f7b43fca90eb715d3915c6fd7e94b09793"
     },
     {
-      "path": "README_TR.md",
-      "bytes": 8679,
-      "sha256": "ce32b9a657a11f0bcd454ac74b6bc378d2fea69705e49ca580aad03ac44f7f86"
+      "path": "README.md",
+      "bytes": 18528,
+      "sha256": "6afe8030922d0400cdceeb43062ad6e9c4f5385f2917660fa487432d3740d44c"
     },
     {
       "path": "api/extract.js",
@@ -57,6 +57,26 @@
       "path": "docs/IsiMercek_Final_Problem_Tanimi.pdf",
       "bytes": 42191,
       "sha256": "9bcef9a7ce4959355467927bdf61a70ad3e24f78054fb2ecdca41e3f6c4b1cd2"
+    },
+    {
+      "path": "docs/ekran/izleme.png",
+      "bytes": 67138,
+      "sha256": "9be093073b82a0e15e5f4ea6a44f7575365c62bb79cc24c15974d24b4afb00d1"
+    },
+    {
+      "path": "docs/ekran/onlem-ozeti.png",
+      "bytes": 100180,
+      "sha256": "d1bb30f798a923477259ec56a813efbc673b3d45c271389cbaa15ddcbafbfa22"
+    },
+    {
+      "path": "docs/ekran/senaryo.png",
+      "bytes": 122260,
+      "sha256": "a8a8a9753f6d80b9a8c2195bbf4b45b5730c5b07af32647fcd765449137f9bf0"
+    },
+    {
+      "path": "docs/ekran/tesis.png",
+      "bytes": 214366,
+      "sha256": "9f65f367f84240b38d93ab262a119ab7df0730cfd5a38d247a6d61983edca925"
     },
     {
       "path": "lib/extract-core.mjs",
